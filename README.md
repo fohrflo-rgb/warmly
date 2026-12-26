@@ -6,6 +6,8 @@ You type a few words, or a whole letter. Warmly turns them into a two-colour Nor
 
 Try it: https://warmly.amplify.app (no wool needed, **Read** has a sample photo)
 
+![The Write page with a red and cream star pattern](docs/write.jpg)
+
 ## How it works
 
 - **Stars as letters.** 32 star motifs of 9 by 9 stitches carry five bits each. `tools/find-motifs.mjs` searched them: symmetric, no yarn float longer than seven stitches, and any two differ in at least 28 of 81 stitches.
@@ -55,7 +57,7 @@ Needs Node 22.12 or later, Docker, and the AWS CLI v2. No AWS account is needed 
 - On the free plan, Amplify pauses a database nobody has used for seven days. A few words keep working without it.
 
 Earlier work worth knowing: [Crypto-Knit](https://github.com/chelseanorrgard/crypto-knit) turns enciphered text into stitch patterns.
-MIT licence. Built with the AWS Amplify skill from the AWS Agent Toolkit.
+MIT licence. Built with Claude Code and the AWS Amplify skill from the AWS Agent Toolkit; [what the skill did here](docs/agent-toolkit.md).
 
 ## Film
 

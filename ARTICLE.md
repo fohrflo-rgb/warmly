@@ -10,6 +10,8 @@ Messages are free now, and most of them are gone by the evening. A pair of mitte
 
 Hiding text in knitting is not a new idea. [Crypto-Knit](https://github.com/chelseanorrgard/crypto-knit), for example, turns enciphered text into stitch patterns. What I could not find was a pattern that forgives the knitter, and that a photo can read. Hand knitting has mistakes in it. A code that breaks at the first wrong stitch is a code for machines.
 
+![The Write page: the words "Für Anna" and a heart have become a red and cream star pattern](https://raw.githubusercontent.com/fohrflo-rgb/warmly/main/docs/write.jpg)
+
 ## What it does
 
 **Write.** There are 32 stars, each 9 by 9 stitches, and each stands for five bits. A search program chose them: every star is symmetric, no strand on the back runs longer than seven stitches, and any two stars differ in at least 28 of their 81 stitches.
@@ -17,6 +19,8 @@ Hiding text in knitting is not a new idea. [Crypto-Knit](https://github.com/chel
 **Knit.** The page walks you through the chart row by row, or prints it on two pages. If you find a wrong stitch, you mark it. Warmly then runs the real decoder on your chart, mistake included, and tells you whether to rip back or knit on.
 
 **Read.** You choose a photo. The page finds the knitting, flattens it, compares every star with all 32 and reads the words. All of that happens in a web worker on your device. The photo is never uploaded.
+
+![The Read page: a crooked photo of a blue panel, and next to it the words COME HOME SOON](https://raw.githubusercontent.com/fohrflo-rgb/warmly/main/docs/read.jpg)
 
 **Send a whole letter.** Fourteen characters are not many, so the wool can also carry a key. The browser makes 70 random bits, locks the letter with them, and sends only the locked version to the database. The stitches are the key.
 
@@ -30,7 +34,17 @@ The second surprise was a test that failed. I spilled computer-drawn coffee over
 
 ## How Amplify fits in
 
-I built Warmly with Claude Code and the AWS Amplify skill from the AWS Agent Toolkit. The skill pushed me towards Amplify Gen 3 and a local start: `aws amplifygen3 local run` brought up Postgres, the API and the page on my own machine before I had an AWS account.
+I built Warmly with Claude Code and the AWS Amplify skill from the AWS Agent Toolkit. The skill pushed me towards Amplify Gen 3 and a local start: `aws amplifygen3 local run` brought up Postgres, the API and the page on my own machine before I had an AWS account. Deploying was one command for a preview address. A test then walked through the whole page there in a real browser, and only after that the same command sent it to production.
+
+This is the toolkit on my machine:
+
+```
+$ aws agent-toolkit list-installed-skills --output json
+{ "skills": [ { "agent": "Claude Code", "name": "aws-amplify",
+    "path": ".toolkit/.claude/skills/aws-amplify/SKILL.md" } ] }
+```
+
+What the skill changed in this project is written down in [docs/agent-toolkit.md](https://github.com/fohrflo-rgb/warmly/blob/main/docs/agent-toolkit.md).
 
 The letters table is the part I like most. It has row level security, no policies and no grants. Three small database functions are the only doors: post, open and burn. To open a letter you must already know its exact place, and that place is derived from the key in the wool. Nobody can list the letters, count them, or read one without the piece.
 
