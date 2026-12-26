@@ -1,0 +1,12 @@
+[
+ {"id":"hook","lines":["This is a letter.","Fourteen of these stars are characters. The other ten check them and repair them."]},
+ {"id":"write","lines":["I type a few words, and the pattern changes with every key.","I pick the yarn, and start knitting."]},
+ {"id":"knit","lines":["The page takes me through it, row by row.","When I make a mistake, I mark it. The page runs the real decoder, and tells me whether to rip back or knit on."]},
+ {"id":"read","lines":["When the piece arrives, the other person takes a photo.","This sample is drawn by the computer, with crooked cloth, bad light, and forty wrong stitches.","The page finds the stars by itself, and the words come back. The photo never leaves the device."]},
+ {"id":"letter","lines":["A few words fit into wool. A whole letter does not.","So the stitches become a key. The letter is locked in my browser, and the database only ever sees the locked version."]},
+ {"id":"open","lines":["Whoever holds the finished piece holds the key.","One photo, and the letter opens."]},
+ {"id":"stars","lines":["There are thirty-two stars. Any two of them differ in at least twenty-eight stitches, so a slip does not turn one into another."]},
+ {"id":"proof","lines":["I tested it on photos drawn by the computer, on five different tables. Without any help, the page read seventy-four of seventy-five, and never read a wrong word.","Nobody has knitted one yet. That is the next step."]},
+ {"id":"doors","lines":["The page and its database run on AWS Amplify. Nobody can list the letters. There are only three doors: post, open, and burn."]},
+ {"id":"end","lines":["I made Warmly for the AWS Amplify your Ideas Competition.","Now think of someone, and write to them."]}
+]

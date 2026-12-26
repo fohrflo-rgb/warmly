@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warmly, a letter you can knit</title>
+<meta name="description" content="Turn a few words or a whole letter into a Nordic knitting pattern. A photo of the finished wool opens it again.">
+<meta name="theme-color" content="#dbe4e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Crect width='9' height='9' fill='%23a3262c'/%3E%3Cpath fill='%23f0e9dc' d='M4 0h1v3h1V2h1v1H6v1h3v1H6v1h1v1H6V6H5v3H4V6H3v1H2V6h1V5H0V4h3V3H2V2h1v1h1z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="mark" href="#write">Warmly,</a>
+  <nav aria-label="Steps"><a href="#write">Write</a><a href="#knit">Knit</a><a href="#read">Read</a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <section id="v-write" class="split">
+    <div class="work">
+      <h1>Knit a letter. A photo of the wool opens it.</h1>
+      <p class="lead">Your words become a Nordic star pattern. Whoever receives the finished piece takes a photo and reads what you wrote, even if some of the stitches went wrong.</p>
+      <form id="compose">
+        <fieldset class="modes">
+          <legend>What are you sending?</legend>
+          <label><input type="radio" name="mode" value="words" checked><span><b>A few words</b>They live in the stitches. No internet needed to keep them.</span></label>
+          <label><input type="radio" name="mode" value="key"><span><b>A whole letter</b>The stitches become its key. The letter waits, locked, online.</span></label>
+        </fieldset>
+        <div id="f-words" class="field"><label for="words">Your words</label><input id="words" autocomplete="off" maxlength="60" value="Warm hands ♥" aria-describedby="words-note"><p id="words-note" class="note"></p></div>
+        <div id="f-letter" class="field" hidden>
+          <label for="letter">Your letter</label><textarea id="letter" rows="7" maxlength="4000" placeholder="Dear Anna,"></textarea>
+          <label for="from">Signed</label><input id="from" maxlength="80" autocomplete="off" placeholder="Grandma">
+          <p class="note">It is locked in this browser before it leaves. We store only the locked version and could not read it if we wanted to. Anyone who photographs the finished piece can.</p>
+        </div>
+        <div class="row">
+          <div class="field"><label for="size">Shape</label><select id="size"></select></div>
+          <fieldset class="yarns"><legend>Yarn</legend><div id="yarns"></div></fieldset>
+        </div>
+        <button class="go" id="start">Start knitting</button>
+        <p id="compose-say" class="say" role="status"></p>
+      </form>
+      <div id="sent" hidden></div>
+    </div>
+    <figure class="hang"><div class="needle" aria-hidden="true"></div><canvas id="preview" role="img" aria-label="Preview of the knitted panel"></canvas><figcaption id="facts"></figcaption></figure>
+  </section>
+
+  <section id="v-knit" hidden>
+    <div class="knit-head"><div><h1 id="knit-title">Your chart</h1><p id="knit-facts" class="lead"></p></div>
+      <div class="tools"><label class="switch"><input type="checkbox" id="round"> Knit in the round</label><button type="button" id="print">Print the chart</button></div></div>
+    <div class="bench">
+      <div class="chart" id="chart-box" tabindex="0" aria-label="Chart, scrollable"><canvas id="chart"></canvas></div>
+      <aside>
+        <h2 id="row-name"></h2><p id="row-way" class="note"></p><ol id="row-text"></ol>
+        <div class="steps"><button type="button" id="back">Back</button><button type="button" class="go" id="next">Row done</button></div>
+        <div class="slip"><h2>Made a mistake?</h2><p id="slip-say" role="status">Tap the wrong stitch in the chart. You will hear whether to rip back or knit on.</p><button type="button" id="slip-clear" hidden>Clear marks</button></div>
+      </aside>
+    </div>
+    <div id="print-rows"></div>
+  </section>
+
+  <section id="v-read" hidden>
+    <h1>Read the wool</h1>
+    <p class="lead">Lay the piece flat and photograph all of it. The photo stays on your device.</p>
+    <div class="read-tools"><label class="go file">Choose a photo<input type="file" id="photo" accept="image/*"></label><button type="button" id="sample">Try a sample photo</button></div>
+    <p class="note" id="sample-note" hidden>This sample is drawn by the computer, with crooked cloth, bad light and forty wrong stitches.</p>
+    <div class="readgrid"><div class="table" id="table" hidden><div class="stage" id="stage"><canvas id="shot"></canvas><svg id="lines" aria-hidden="true"><polygon/></svg></div>
+      <button type="button" class="go" id="do-read">Read it</button></div>
+    <div><p id="read-say" class="say" role="status"></p>
+    <article id="answer" hidden></article></div></div>
+  </section>
+</main>
+<footer><p>Thirty-two stars, five bits each. Eight stars in every panel carry no words: they repair the others.</p></footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
