@@ -56,5 +56,6 @@ A few words cost nothing to keep, because they live in the stitches and never to
 
 - Live: https://warmly.amplify.app
 - Code (MIT): https://github.com/fohrflo-rgb/warmly
+- Video: https://youtu.be/J7LhyhmWoQo
 
 No wool at hand? Open **Read** and try the sample photo.
